@@ -71,29 +71,14 @@ const SPEAKER_NOTES = {
   const openRulesBtn = document.getElementById('openRulesBtn');
 
   const coverVideo = document.getElementById('coverVideo');
-  const coverVideoToggle = document.getElementById('coverVideoToggle');
-
-  // ---------- Respect prefers-reduced-motion for cover video ----------
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let videoUserPaused = prefersReducedMotion;
 
   function syncCoverVideo() {
-    if (!coverVideo || !coverVideoToggle) return;
-    const onCover = currentIndex === 0;
-    if (onCover && !videoUserPaused) {
+    if (!coverVideo) return;
+    if (currentIndex === 0) {
       coverVideo.play().catch(() => {});
-      coverVideoToggle.textContent = '暂停动画';
     } else {
       coverVideo.pause();
-      coverVideoToggle.textContent = '播放动画';
     }
-  }
-
-  if (coverVideoToggle && coverVideo) {
-    coverVideoToggle.addEventListener('click', () => {
-      videoUserPaused = !coverVideo.paused;
-      syncCoverVideo();
-    });
   }
 
   // ---------- Core Slide Navigation ----------
