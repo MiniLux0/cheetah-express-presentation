@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>五种业务分析视图 · 猎豹快递驿站</title>
+<style>
+:root{--blue:#183677;--viz-series-1:#235ec4;--foreground:#122943;--muted:#536b82;--line:#dce5ee}
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:var(--foreground);font:16px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1080px,94%);margin:26px auto 48px}
+nav{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-size:14px}nav a{font-weight:bold}
+header{padding:32px clamp(17px,4vw,48px);background:var(--blue);color:white;border-radius:16px 16px 0 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);margin-bottom:5px}h3{font-size:21px}
+header p{color:#d5e4ff;font-size:15px}.panel{background:white;border-radius:0 0 16px 16px;padding:clamp(14px,4vw,42px)}
+.viz-row,.viz-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.viz-controls{margin:10px 0 18px;gap:8px}
+.viz-badge{color:#183677;background:#fff1cd;border-radius:6px;padding:3px 10px;font-weight:700}
+button{cursor:pointer;background:white;color:var(--blue);border:1px solid #cad8e6;border-radius:8px;font:inherit;padding:8px 17px;font-weight:600}
+button[aria-pressed=true]{background:#ffc12f;color:var(--blue);border-color:#ffc12f}button:hover{border-color:#183677}
+.text-muted{color:var(--muted)}.text-small,aside{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;padding:13px;border-bottom:1px solid var(--line)}thead{background:#eef4fb}
+td[data-change]{background:#e7eeff;font-weight:700}table+.viz-row{padding:20px 0 0}
+#station-data-plot{overflow-x:auto}svg{display:block;min-width:650px;width:100%;height:auto}
+aside{margin-top:22px;color:var(--muted);padding:0 4px}aside a{font-weight:bold}
+</style></head><body><main><nav><a href="../界面选稿索引.html">← 返回选稿索引</a><span>／</span><span>猎豹快递驿站 · 设计过程</span></nav>
+<header><h1>五种业务分析视图</h1><p>早期图表方案，原教学数据已保留。图形按原指标离线重绘，页面无数据库连接。</p></header><div class="panel"><div id="cheetah-station-insights" class="tabular-nums">
+  <div class="viz-row">
+    <span class="viz-badge">教学演示</span>
+    <span class="text-small text-muted">数据截至 2026 年 12 月 26 日 17:27</span>
+  </div>
+  <div class="viz-controls" role="group" aria-label="选择业务分析视图">
+    <button class="btn" type="button" data-key="age" aria-pressed="true">货架库龄</button>
+    <button class="btn" type="button" data-key="week" aria-pressed="false">出库热力</button>
+    <button class="btn" type="button" data-key="rate" aria-pressed="false">累计取件率</button>
+    <button class="btn" type="button" data-key="stock" aria-pressed="false">库存峰值</button>
+    <button class="btn" type="button" data-key="time" aria-pressed="false">办理耗时</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <h3 id="station-plot-heading"></h3>
+    <div class="text-small" id="station-plot-summary"></div>
+  </div>
+  <div id="station-data-plot"></div>
+</div>
+<style>
+  #cheetah-station-insights {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  #station-plot-summary {margin-top:5px}
+</style>
+<script>
+const root = document.getElementById("cheetah-station-insights")
+const host = document.getElementById("station-data-plot")
+const heading = document.getElementById("station-plot-heading")
+const summary = document.getElementById("station-plot-summary")
+const buttons = [...root.querySelectorAll("button[data-key]")]
+const ages = ["不足24小时","24至不足48小时","48至不足72小时","72小时及以上"]
+const stock = [[2,0,2,0],[0,0,2,0],[0,1,0,2],[0,0,0,2],[0,1,0,2],[0,0,2,1],[0,0,2,1],[0,1,0,2]]
+const segments = stock.flatMap((bins,i)=>bins.map((n,j)=>({货架:(i+1)+"号架",库龄:ages[j],件数:n}))).filter(d=>d.件数)
+const days = ["19日 六","20日 日","21日 一","22日 二","23日 三","24日 四","25日 五"]
+const periods = ["00","03","06","09","12","15","18","21"]
+const counts = [[0,0,0,2,1,1,2,0],[0,0,1,2,2,2,1,0],[0,0,1,1,1,2,1,0],[0,0,1,2,3,2,2,0],[0,0,0,1,3,3,1,0],[0,0,0,2,1,2,1,0],[0,0,0,0,0,0,5,0]]
+const cells = counts.flatMap((row,i)=>row.map((n,j)=>({日期:days[i],起始小时:periods[j],件数:n})))
+const cumulative = [0,1,2,3,3,4,5,6,6,7,9,10,11,12,14,15,16,17,18,19,19,20,21,23,24,25,26,27,28,29,30,31,31,32,33,34,36,37,38,38,40,41,42]
+const curve = Array.from({length:73},(_,h)=>({小时:h,取件率:(cumulative[h]??43)/55,已取件数:cumulative[h]??43}))
+const checkpoints = [24,48,72].map(h=>curve[h])
+const inventory = [[19,8,4,"00:00"],[20,5,2,"07:00"],[21,7,5,"07:00"],[22,15,15,"22:08"],[23,21,19,"13:08"],[24,25,25,"10:59"],[25,28,23,"10:41"]]
+  .map(([day,peak,close,at])=>({日期:day+"日",日内峰值:peak,日末在库:close,首次达峰:at}))
+const durations = [["全部 · 51件",4.976,7.310],["本人 · 38件",4.981,7.447],["代取 · 13件",4.844,7.036]]
+  .map(([group,mid,tail])=>({分组:group,P50:mid,P90:tail}))
+const stats = durations.flatMap(d=>["P50","P90"].map(k=>({分组:d.分组,分位数:k,秒:d[k]})))
+const words={"age": ["各货架在库件的存放时长", "在库 23 件　·　已满 48 小时 18 件，其中 10 件已满 72 小时"], "week": ["12 月 19 日至 25 日每 3 小时出库件数", "共 49 件　·　单个时段最高为 25 日周五 18:00 至 21:00 的 5 件"], "rate": ["入库后 72 小时内的累计取件率", "可观察满 72 小时的 55 件中，24 小时内取走 24 件，48 小时内取走 43 件"], "stock": ["12 月 19 日至 25 日的库存峰值与日末库存", "25 日 10:41 首次达到 28 件　·　日末 23 件　·　相差 5 件"], "time": ["成功取件的办理时长分布", "51 笔成功流水　·　P50 为中位数　·　至少 90% 的办理用时不超过 P90"]}
+
+const colors=['#3073cb','#1c9185','#d58823','#c25743']
+const rect=(x,y,w,h,c,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const text=(x,y,s,fill='#334e68',anchor='middle',size=15,w=500)=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+s+'</text>'
+const line=(x1,y1,x2,y2,c='#dae5f1',w=1)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const legend=(a,s=195,offset=110)=>a.map((v,j)=>rect(offset+j*s,11,15,15,colors[j])+text(offset+21+j*s,24,v,'#34516b','start',14)).join('')
+const svg=(body,h)=>'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+heading.textContent+'" viewBox="0 0 930 '+h+'">'+body+'</svg>'
+const charts={
+ age(){
+   let b=legend(ages,190,112)
+   for(let j=0;j<=4;j++){let x=101+193*j;b+=line(x,43,x,364)+text(x,385,j+' 件')}
+   stock.forEach((row,i)=>{
+    let x=101,y=47+40*i
+    b+=text(79,y+20,(i+1)+' 号架','#34516b','end')
+    row.forEach((n,j)=>{if(n){b+=rect(x,y,193*n-1,30,colors[j],2)+text(x+96.5*n,y+21,n,'#fff','middle',16,700);x+=193*n}})
+   })
+   return svg(b,396)
+ },
+ week(){
+  let b=''
+  periods.forEach((p,j)=>b+=text(146+103*j,27,p+':00'))
+  counts.forEach((r,i)=>{
+    const y=40+45*i
+    b+=text(79,y+26,days[i],'#34516b','end',14)
+    r.forEach((n,j)=>{
+      const x=96+103*j
+      b+=rect(x,y,99,41,['#f0f5fa','#dbebff','#acd1fd','#67a2e7','#326bbc','#153777'][n])+text(x+49,y+26,n,n>=3?'white':'#183677','middle',16,600)
+    })
+  })
+  b+=text(506,380,'各列为连续 3 小时的起始时间，色块内数字为出库件数。')
+  return svg(b,395)
+ },
+ rate(){
+   const xx=h=>80+790*h/72, yy=n=>329-278*n
+   let b=''
+   for(let j=0;j<=5;j++){let y=yy(j/5);b+=line(80,y,870,y)+text(67,y+5,j*20+'%','#34516b','end')}
+   for(let j=0;j<=72;j+=12)b+=text(xx(j),357,j+' h')
+   const d='M80 329 '+curve.map(v=>'H'+xx(v.小时)+' V'+yy(v.取件率)).join(' ')
+   b+='<path fill="#e7f2fb" stroke="none" d="'+d+' V329 Z"/><path d="'+d+'" fill="none" stroke="#235ec4" stroke-width="3"/>'
+   checkpoints.forEach(v=>{
+     const x=xx(v.小时),y=yy(v.取件率)
+     b+=rect(x-5,y-5,10,10,colors[0],5)+text(x+(v.小时===24?-15:0),y-16,(v.取件率*100).toFixed(1)+'%','#183677','middle',16,700)
+   })
+   return svg(b,377)
+ },
+ stock(){
+   const yy=v=>333-v*8.9
+   let b=legend(['日内峰值','日末在库'],155,285)
+   for(let j=0;j<=30;j+=5)b+=line(60,yy(j),891,yy(j))+text(44,yy(j)+5,j)
+   inventory.forEach((v,i)=>{
+     const x=112+i*121,p=yy(v.日内峰值),c=yy(v.日末在库)
+     b+=line(x,p,x,c,'#7393b2',3)+rect(x-9,p-9,18,18,colors[0],9)+rect(x-5,c-5,10,10,colors[1],1)
+     b+=text(x,p-17,v.日内峰值,'#174d9b','middle',16,700)
+     if(v.日内峰值!==v.日末在库)b+=text(x,c+23,v.日末在库,'#11776b')
+     b+=text(x,360,v.日期)+text(x,383,'峰值 '+v.首次达峰,'#6b7d93','middle',13)
+   })
+   return svg(b,400)
+ },
+ time(){
+   const xx=n=>143+n*85
+   let b=legend(['P50 · 中位数','P90 · 第 90 百分位数'],187,265)
+   for(let j=0;j<=9;j++)b+=line(xx(j),48,xx(j),317)+text(xx(j),343,j)
+   durations.forEach((v,i)=>{
+      const y=97+i*92,x1=xx(v.P50),x2=xx(v.P90)
+      b+=text(128,y+6,v.分组,'#34516b','end')+line(x1,y,x2,y,'#b5cae3',5)
+      ;[v.P50,v.P90].forEach((n,j)=>b+=rect(xx(n)-7,y-7,14,14,colors[j],7)+text(xx(n),y-18,n.toFixed(3),colors[j],'middle',16,700))
+   })
+   return svg(b+text(510,375,'办理时长（秒）'),390)
+ }
+}
+function display(key){
+ const chosen=buttons.some(b=>b.dataset.key===key)?key:'age'
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===chosen)))
+ heading.textContent=words[chosen][0]
+ summary.textContent=words[chosen][1]
+ host.innerHTML=charts[chosen]()
+}
+buttons.forEach(b=>b.addEventListener('click',()=>display(b.dataset.key)))
+display('age')
+</script>
+<aside>成品界面的四张截图可离线查看，图表选择与本轮草案不同。<br>
+<a href="Qt界面截图/insight-heat.png">取件热力图</a>　<a href="Qt界面截图/insight-rate.png">累计取件率</a>　<a href="Qt界面截图/insight-flow.png">入库出库高峰</a>　<a href="Qt界面截图/insight-racks.png">跨架分布</a></aside></div></main></body></html>

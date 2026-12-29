@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Cheetah Express (猎豹快递驿站) — Official Design Tokens
+   Aligned 1:1 with CheetahDesk Qt UI, 猎豹驿站-蓝金色卡.svg, and parcel-flow.html
+   ========================================================================== */
+
+:root {
+  /* Brand Palette (WCAG AAA 7.05:1 blue-on-gold verified) */
+  --brand-blue: #183677;
+  --brand-blue-dark: #102657;
+  --brand-blue-mid: #235ec4;
+  --brand-blue-soft: #eef4fb;
+  --brand-gold: #ffc12f;
+  --brand-gold-deep: #d99b00;
+  --brand-gold-soft: #fff4d4;
+
+  /* Neutrals */
+  --bg-canvas: #f1f5fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f7f9fc;
+  --ink-primary: #122943;
+  --ink-secondary: #344e68;
+  --ink-muted: #536b82;
+  --border-line: #dce5ee;
+  --border-strong: #c2d2e3;
+
+  /* Semantic Status (matching CheetahDesk live screens) */
+  --self-fg: #0d7a5f;
+  --self-bg: #e7f6f1;
+  --proxy-fg: #a65c12;
+  --proxy-bg: #fdf3e7;
+  --err-fg: #b42318;
+  --err-bg: #fdeceb;
+  --cell-changed: #e7eeff;
+
+  /* Typography */
+  --font-ui: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  --font-num: "Bahnschrift", "DIN Alternate", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+
+  /* Spacing & Geometry (crisp engineering scale) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(18, 41, 67, 0.05), 0 4px 12px rgba(24, 54, 119, 0.04);
+  --shadow-frame: 0 8px 28px rgba(18, 41, 67, 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 240ms;
+}

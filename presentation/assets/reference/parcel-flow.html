@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>包裹流转与取件流水 · 猎豹快递驿站</title>
+<style>
+:root{--blue:#183677;--viz-series-1:#235ec4;--foreground:#122943;--muted:#536b82;--line:#dce5ee}
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:var(--foreground);font:16px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}main{width:min(1080px,94%);margin:26px auto 48px}
+nav{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-size:14px}nav a{font-weight:bold}
+header{padding:32px clamp(17px,4vw,48px);background:var(--blue);color:white;border-radius:16px 16px 0 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);margin-bottom:5px}h3{font-size:21px}
+header p{color:#d5e4ff;font-size:15px}.panel{background:white;border-radius:0 0 16px 16px;padding:clamp(14px,4vw,42px)}
+.viz-row,.viz-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.viz-controls{margin:10px 0 18px;gap:8px}
+.viz-badge{color:#183677;background:#fff1cd;border-radius:6px;padding:3px 10px;font-weight:700}
+button{cursor:pointer;background:white;color:var(--blue);border:1px solid #cad8e6;border-radius:8px;font:inherit;padding:8px 17px;font-weight:600}
+button[aria-pressed=true]{background:#ffc12f;color:var(--blue);border-color:#ffc12f}button:hover{border-color:#183677}
+.text-muted{color:var(--muted)}.text-small,aside{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;padding:13px;border-bottom:1px solid var(--line)}thead{background:#eef4fb}
+td[data-change]{background:#e7eeff;font-weight:700}table+.viz-row{padding:20px 0 0}
+#station-data-plot{overflow-x:auto}svg{display:block;min-width:650px;width:100%;height:auto}
+aside{margin-top:22px;color:var(--muted);padding:0 4px}aside a{font-weight:bold}
+</style></head><body><main><nav><a href="../界面选稿索引.html">← 返回选稿索引</a><span>／</span><span>猎豹快递驿站 · 设计过程</span></nav>
+<header><h1>包裹流转与取件流水</h1><p>早期规则演示，使用模拟数据。此稿曾限制代取，当前程序允许已绑定的有效卡代取。</p></header><div class="panel"><section id="parcel-station-trace">
+  <h3>同一件快递，三张表怎么变</h3>
+  <div class="text-small text-muted tabular-nums">教学模拟　·　单号 9900000001　·　预先绑定教学卡甲</div>
+  <div class="viz-controls" role="group" aria-label="选择操作后的状态">
+    <button type="button" class="btn" aria-pressed="true">扫码入库</button>
+    <button type="button" class="btn" aria-pressed="false">换货架</button>
+    <button type="button" class="btn" aria-pressed="false">刷卡查件</button>
+    <button type="button" class="btn" aria-pressed="false">刷错卡</button>
+    <button type="button" class="btn" aria-pressed="false">写流水失败</button>
+    <button type="button" class="btn" aria-pressed="false">出库成功</button>
+    <button type="button" class="btn" aria-pressed="false">重复提交</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <table class="table table-sm tabular-nums">
+      <thead><tr><th>记录</th><th>操作前</th><th>操作后</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">运单绑定</th><td></td><td></td></tr>
+        <tr><th scope="row">包裹状态</th><td></td><td></td></tr>
+        <tr><th scope="row">有效取件码</th><td></td><td></td></tr>
+        <tr><th scope="row">取件流水</th><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="viz-row"><strong data-effect></strong><span data-why></span></div>
+  </div>
+</section>
+<style>
+  #parcel-station-trace {display:grid;gap:12px;overflow-wrap:anywhere}
+  #parcel-station-trace [data-effect] {color:color-mix(in srgb,var(--viz-series-1) 60%,var(--foreground))}
+  #parcel-station-trace [data-change] {font-weight:600;background:color-mix(in srgb,var(--viz-series-1) 11%,transparent)}
+</style>
+<script>
+(()=>{
+  const root=document.getElementById('parcel-station-trace');
+  const controls=Array.from(root.querySelectorAll('button'));
+  const records=root.querySelectorAll('tbody tr');
+  const before=['卡甲','未入库','—','0 条'];
+  const rack8=['卡甲','在库','8-2-1876','0 条'];
+  const rack3=['卡甲','在库','3-1-5623','0 条'];
+  const done=['卡甲','已取件','已释放','1 条'];
+  const states=[
+    [before,rack8,'入库成功','包裹表新增一行，货位为 8 号架第 2 层。'],
+    [rack8,rack3,'换到 3 号架第 1 层','新码生效，旧码退出使用。'],
+    [rack3,rack3,'卡甲查到 1 件','只读取在库记录，未办理出库。'],
+    [rack3,rack3,'拒绝出库','卡乙与运单不匹配，库存不变。'],
+    [rack3,rack3,'事务回滚','流水写入失败，包裹仍在原货位，取件码仍有效。'],
+    [rack3,done,'事务提交','卡甲和取件码相符，流水保留取件时的货位和码。'],
+    [done,done,'拒绝重复取件','符合在库条件的记录为 0 行，不新增流水。']
+  ];
+  function render(n){
+    const i=Number.isInteger(n)&&n>=0&&n<states.length?n:0;
+    const [a,b,result,why]=states[i];
+    controls.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+    records.forEach((row,j)=>{
+      row.cells[1].textContent=a[j];
+      row.cells[2].textContent=b[j];
+      row.cells[2].toggleAttribute('data-change',a[j]!==b[j]);
+    });
+    root.querySelector('[data-effect]').textContent=result;
+    root.querySelector('[data-why]').textContent=why;
+  }
+  controls.forEach((button,i)=>button.addEventListener('click',()=>{
+    render(i);
+  }));
+  render(0);
+})();
+</script></div></main></body></html>

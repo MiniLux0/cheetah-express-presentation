@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猎豹驿站（Cheetah Express）· 快递驿站取件数据采集系统</title>
+  <link rel="icon" type="image/png" href="assets/brand/cheetah.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+  <div class="deck-shell">
+    <!-- Top Progress Bar -->
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Main Slide Stage -->
+    <main class="stage" id="stage" aria-live="polite">
+
+      <!-- ================================================================
+           SLIDE 1: ASYMMETRIC COVER
+           ================================================================ -->
+      <section class="slide slide--cover is-active" data-slide="1" data-title="封面 · 猎豹快递驿站" aria-label="第 1 页：封面">
+        <div class="cover-grid">
+          <div class="cover-brand">
+            <div class="cover-logo-lockup">
+              <img src="assets/brand/cheetah-logo.svg" alt="Cheetah Express 标志">
+              <div class="cover-brand-name">
+                <span class="cover-brand-cn">猎豹快递驿站</span>
+                <span class="cover-brand-en">CHEETAH EXPRESS</span>
+              </div>
+            </div>
+
+            <div class="cover-main">
+              <div class="cover-course-tag" data-config="course">《数据采集与存储》课程设计汇报</div>
+              <h1 class="cover-title">快递驿站取件数据采集系统</h1>
+              <p class="cover-desc">
+                面向校园驿站柜台工作人员的双硬件采集、防并发事务与可视化货架管理桌面系统（CheetahDesk）。
+              </p>
+
+              <dl class="cover-meta">
+                <div>
+                  <dt>汇报人</dt>
+                  <dd data-config="presenter">待填写（汇报人姓名）</dd>
+                </div>
+                <div>
+                  <dt>小组成员</dt>
+                  <dd data-config="teammate">待填写（另一位组员姓名）</dd>
+                </div>
+                <div>
+                  <dt>学院 / 专业</dt>
+                  <dd data-config="school">待填写（学校与专业）</dd>
+                </div>
+                <div>
+                  <dt>汇报日期</dt>
+                  <dd data-config="date">2026 年 12 月</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="cover-footer-strip">
+              <span class="cover-ticket-pill">3-2-1868</span>
+              <span>按 <span class="kbd">→</span> 或点击「下一页」开始演示</span>
+            </div>
+          </div>
+
+          <div class="cover-visual">
+            <div class="video-window">
+              <div class="video-window__bar">
+                <div class="window-dots">
+                  <span class="window-dot" aria-hidden="true"></span>
+                  <span>CheetahDesk 正式版 · 启动登录界面实录</span>
+                </div>
+                <button type="button" class="nav-btn" id="coverVideoToggle">暂停动画</button>
+              </div>
+              <div class="video-window__body">
+                <video id="coverVideo" src="assets/brand/Cheetah-Login.mp4" muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+
+            <div class="cover-quick-facts">
+              <div class="quick-fact">
+                <div class="quick-fact__val">9 大模块</div>
+                <div class="quick-fact__lbl">覆盖任务书全部 6 类界面</div>
+              </div>
+              <div class="quick-fact">
+                <div class="quick-fact__val">2 次采集</div>
+                <div class="quick-fact__lbl">扫码枪 + 教学卡快速出库</div>
+              </div>
+              <div class="quick-fact">
+                <div class="quick-fact__val">66 / 66</div>
+                <div class="quick-fact__lbl">自动化与并发检查全部通过</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 2: PROJECT BACKGROUND & PRIVACY BOUNDARY
+           ================================================================ -->
+      <section class="slide" data-slide="2" data-title="项目背景与需求边界" aria-label="第 2 页：项目背景与需求边界">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">01</span>
+            <h2 class="slide-title">项目背景与需求边界</h2>
+            <p class="slide-subtitle">解决校园驿站找件慢、代取难追溯与货架拥挤问题</p>
+          </div>
+          <div class="slide-brand-mini">
+            <img src="assets/brand/cheetah.png" alt="" aria-hidden="true">
+            <span>CheetahDesk</span>
+          </div>
+        </header>
+
+        <div class="bg-layout">
+          <div class="panel-card">
+            <h3 class="panel-heading">校园驿站核心痛点与本系统解法</h3>
+            <div class="pain-list">
+              <div class="pain-row">
+                <div class="pain-row__idx">01</div>
+                <div>
+                  <div class="pain-row__problem">学生忘带取件码，人工翻找效率低</div>
+                  <div class="pain-row__solution">
+                    <strong>系统解法：</strong>学生无需注册账号，在柜台刷教学卡或报单号即可秒查在库包裹与精确货位。
+                  </div>
+                </div>
+              </div>
+              <div class="pain-row">
+                <div class="pain-row__idx">02</div>
+                <div>
+                  <div class="pain-row__problem">他人代取频发，出库责任难以追溯</div>
+                  <div class="pain-row__solution">
+                    <strong>系统解法：</strong>扫码 + 刷卡自动区分「本人取件」与「他人代取」，永久留存三类身份快照。
+                  </div>
+                </div>
+              </div>
+              <div class="pain-row">
+                <div class="pain-row__idx">03</div>
+                <div>
+                  <div class="pain-row__problem">货架分布不直观，滞留件与高峰期难管理</div>
+                  <div class="pain-row__solution">
+                    <strong>系统解法：</strong>三维透视货架定位、同收件人货位推荐、可调时限滞留筛选与效率统计看板。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-heading">
+              <span>「三身份分离」关系示意</span>
+              <span style="font-size:12px;font-weight:500;color:var(--ink-muted);">点击角色查看作用</span>
+            </h3>
+
+            <div class="identity-controls" role="group" aria-label="选择要查看的角色">
+              <button type="button" class="chip-btn" data-id-role="recipient" aria-pressed="true">原收件人</button>
+              <button type="button" class="chip-btn" data-id-role="collector" aria-pressed="false">实际取件人</button>
+              <button type="button" class="chip-btn" data-id-role="operator" aria-pressed="false">经办工作人员</button>
+            </div>
+
+            <div class="identity-diagram">
+              <div class="bridge-box">
+                <div class="bridge-box__title">共同关联字段：脱敏学号（student_no）</div>
+                <div class="bridge-box__sub">连接「上游预置运单」与「现场绑定教学卡」，无需学生端登录</div>
+              </div>
+
+              <div class="identity-nodes">
+                <div class="id-node is-highlighted" data-role-card="recipient">
+                  <div class="id-node__role">原收件人</div>
+                  <div class="id-node__src">来自预置运单</div>
+                  <div class="id-node__ex">20260001</div>
+                </div>
+                <div class="id-node" data-role-card="collector">
+                  <div class="id-node__role">实际取件人</div>
+                  <div class="id-node__src">来自出库刷卡</div>
+                  <div class="id-node__ex">20260002</div>
+                </div>
+                <div class="id-node" data-role-card="operator">
+                  <div class="id-node__role">经办员工</div>
+                  <div class="id-node__src">来自当前登录</div>
+                  <div class="id-node__ex">staff / 姓名</div>
+                </div>
+              </div>
+
+              <div class="identity-detail" id="identityDetail">
+                <strong>原收件人：</strong>入库扫码时根据预置运单自动匹配收件学号；即使后续由他人代取，包裹原归属人仍完整保留。
+              </div>
+
+              <div class="compliance-strip">
+                <img src="assets/icons/ShieldCheck.png" alt="" width="18" height="18" aria-hidden="true">
+                <span>隐私合规（任务书要求）：仅使用示教卡与脱敏信息，不采集身份证件、人脸或支付信息。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 3: ARCHITECTURE & TECH STACK (INPUT → PROCESS → STORAGE)
+           ================================================================ -->
+      <section class="slide" data-slide="3" data-title="系统框架设计与技术栈" aria-label="第 3 页：系统框架设计与技术栈">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">02</span>
+            <h2 class="slide-title">系统框架设计与技术栈</h2>
+            <p class="slide-subtitle">输入—处理—输出链路清晰 · 点击任意层级查看详细职责</p>
+          </div>
+          <div class="slide-brand-mini">
+            <img src="assets/brand/cheetah.png" alt="" aria-hidden="true">
+            <span>前端 · 后端处理 · 存储</span>
+          </div>
+        </header>
+
+        <div class="arch-layout">
+          <div class="ipo-banner" role="group" aria-label="系统三层架构">
+            <button type="button" class="arch-layer" data-layer="frontend" aria-pressed="true">
+              <span class="arch-layer__tag">前端界面 · 展示与操作</span>
+              <h3 class="arch-layer__title">Qt 桌面工作台</h3>
+              <div class="arch-layer__stack">
+                <span class="tech-pill">C++</span>
+                <span class="tech-pill">Qt Widgets 5.5</span>
+                <span class="tech-pill">三维透视货架</span>
+                <span class="tech-pill">可视化图表</span>
+              </div>
+              <p class="arch-layer__summary">
+                9 大独立业务模块、蓝金统一视觉规范、常规/紧凑双尺寸自适应与即时表单校验。
+              </p>
+            </button>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </div>
+
+            <button type="button" class="arch-layer" data-layer="backend" aria-pressed="false">
+              <span class="arch-layer__tag">后端处理与硬件采集</span>
+              <h3 class="arch-layer__title">设备分流与事务引擎</h3>
+              <div class="arch-layer__stack">
+                <span class="tech-pill">USB-HID 扫码枪</span>
+                <span class="tech-pill">135K-UL / ACR122U</span>
+                <span class="tech-pill">权限校验</span>
+                <span class="tech-pill">防并发事务</span>
+              </div>
+              <p class="arch-layer__summary">
+                前台按设备区分扫码与读卡输入，兼容 PC/SC；后端负责单号匹配、防重出库与日志审计。
+              </p>
+            </button>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </div>
+
+            <button type="button" class="arch-layer" data-layer="storage" aria-pressed="false">
+              <span class="arch-layer__tag">数据存储 · 持久化层</span>
+              <h3 class="arch-layer__title">MySQL 8.0 三库隔离</h3>
+              <div class="arch-layer__stack">
+                <span class="tech-pill">MySQL 8.0 InnoDB</span>
+                <span class="tech-pill">8 张规范业务表</span>
+                <span class="tech-pill">参数化绑定</span>
+                <span class="tech-pill">三库独立端口</span>
+              </div>
+              <p class="arch-layer__summary">
+                正式库、演示库、自动化测试库物理隔离，外键与数据约束保障入库、移库与流水严格一致。
+              </p>
+            </button>
+          </div>
+
+          <div class="arch-inspector">
+            <div class="inspector-col">
+              <h3 id="inspectorTitle">前端界面核心职责（点击上方三层可切换）</h3>
+              <ul class="inspector-list" id="inspectorList">
+                <li><strong>输入清晰：</strong>顶部看板实时展示今日入库、今日出库、当前在库与滞留件数，点击数字直达页面。</li>
+                <li><strong>视觉直观：</strong>采用深钴蓝 + 猎豹金高对比度配色，入库回执自动生成条码与取件码凭条。</li>
+                <li><strong>体验防错：</strong>滞留件日期选择器自动置灰早于开始日期的选项，输入错误即时提示并保留原值。</li>
+              </ul>
+            </div>
+
+            <div class="inspector-col">
+              <h3>任务书 6 类界面 → 系统 9 大模块全覆盖</h3>
+              <div class="coverage-grid">
+                <div class="coverage-item"><strong>01 包裹入库</strong><span>任务书 · 入库扫描</span></div>
+                <div class="coverage-item"><strong>04 扫码出库</strong><span>任务书 · 核验与刷卡</span></div>
+                <div class="coverage-item"><strong>05 滞留件管理</strong><span>任务书 · 滞留提醒</span></div>
+                <div class="coverage-item"><strong>06 数据统计</strong><span>任务书 · 效率看板</span></div>
+                <div class="coverage-item"><strong>07 取件流水</strong><span>任务书 · 流水追溯</span></div>
+                <div class="coverage-item"><strong>08 教学卡绑定</strong><span>任务书 · 身份绑定</span></div>
+                <div class="coverage-item coverage-item--extra"><strong>02 货架管理</strong><span>拓展 · 3D 货架扩容</span></div>
+                <div class="coverage-item coverage-item--extra"><strong>03 快递查询</strong><span>拓展 · 单号/刷卡查件</span></div>
+                <div class="coverage-item coverage-item--extra"><strong>09 工作人员</strong><span>拓展 · 账号分级治理</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 4: CORE BUSINESS LOGIC + LIVE SCAN/CARD SIMULATOR
+           ================================================================ -->
+      <section class="slide" data-slide="4" data-title="核心业务逻辑与实时演示" aria-label="第 4 页：核心业务逻辑">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">03</span>
+            <h2 class="slide-title">核心业务逻辑与事务防重演示</h2>
+            <p class="slide-subtitle">扫码 + 刷卡两次采集闭环 · 点击下方按钮现场模拟 4 种真实出库结果</p>
+          </div>
+          <div class="slide-brand-mini">
+            <img src="assets/brand/cheetah.png" alt="" aria-hidden="true">
+            <span>同事务提交 · 防重复取件</span>
+          </div>
+        </header>
+
+        <div class="logic-layout">
+          <div class="process-strip" aria-label="主业务流转步骤">
+            <div class="proc-step">
+              <div class="proc-step__n">STEP 01</div>
+              <div class="proc-step__t">教学卡绑定</div>
+              <div class="proc-step__d">读卡自动获取 UID 绑定学号</div>
+            </div>
+            <div class="proc-step proc-step--key">
+              <div class="proc-step__n">STEP 02</div>
+              <div class="proc-step__t">扫码入库</div>
+              <div class="proc-step__d">匹配运单 + 货位推荐 + 生成唯一码</div>
+            </div>
+            <div class="proc-step">
+              <div class="proc-step__n">STEP 03</div>
+              <div class="proc-step__t">货架管理</div>
+              <div class="proc-step__d">移库自动更新取件码并作废旧码</div>
+            </div>
+            <div class="proc-step">
+              <div class="proc-step__n">STEP 04</div>
+              <div class="proc-step__t">忘记码查件</div>
+              <div class="proc-step__d">输单号或刷卡只读查询货位</div>
+            </div>
+            <div class="proc-step proc-step--key">
+              <div class="proc-step__n">STEP 05</div>
+              <div class="proc-step__t">扫码刷卡出库</div>
+              <div class="proc-step__d">同事务改状态、释放码、写流水</div>
+            </div>
+            <div class="proc-step">
+              <div class="proc-step__n">STEP 06</div>
+              <div class="proc-step__t">流水与统计</div>
+              <div class="proc-step__d">固化三方身份与办理时长快照</div>
+            </div>
+          </div>
+
+          <div class="sim-shell">
+            <div class="sim-left">
+              <div class="parcel-ticket" aria-label="当前扫描包裹信息">
+                <div class="parcel-ticket__stub">
+                  <div style="font-size:11px;font-weight:700;">当前扫描包裹</div>
+                  <div class="parcel-ticket__code">8-2-1876</div>
+                  <div class="parcel-ticket__loc">8 号架 · 第 2 层</div>
+                </div>
+                <dl class="parcel-ticket__info">
+                  <dt>快递单号</dt><dd class="mono">9900000001</dd>
+                  <dt>快递公司</dt><dd>中通快递</dd>
+                  <dt>原收件学号</dt><dd class="mono">20260001</dd>
+                  <dt>柜台经办</dt><dd>staff</dd>
+                </dl>
+              </div>
+
+              <div class="ic-card-visual" id="simCardVisual">
+                <div class="ic-card__meta">
+                  <span class="ic-card__label" id="simCardLabel">校园教学卡 A · 已绑定有效卡</span>
+                  <span class="ic-card__no" id="simCardNo">20260001</span>
+                  <span class="ic-card__uid" id="simCardUid">UID ···· 2B16</span>
+                </div>
+                <img src="assets/icons/Nfc.png" alt="" width="28" height="28" style="filter:brightness(0) invert(1);opacity:0.85;" aria-hidden="true">
+              </div>
+
+              <div class="sim-actions" role="group" aria-label="选择出库模拟场景">
+                <button type="button" class="sim-btn" data-sim="self" aria-pressed="true">
+                  1. 刷卡 A（本人取件）
+                  <small>学号 20260001 一致</small>
+                </button>
+                <button type="button" class="sim-btn" data-sim="proxy" aria-pressed="false">
+                  2. 刷卡 B（他人代取）
+                  <small>学号 20260002 代领留痕</small>
+                </button>
+                <button type="button" class="sim-btn" data-sim="invalid" aria-pressed="false">
+                  3. 刷卡 C（未绑定/挂失）
+                  <small>无效卡自动拦截</small>
+                </button>
+                <button type="button" class="sim-btn" data-sim="conflict" aria-pressed="false">
+                  4. 中途移库 / 重复出库
+                  <small>版本冲突事务回滚</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-right">
+              <div class="verdict-bar verdict-bar--self" id="simVerdict">
+                <span id="simVerdictTitle">事务提交成功 · 判定：本人取件（SELF）</span>
+                <span class="tabular" id="simVerdictTime">办理时长 4.433 秒</span>
+              </div>
+
+              <table class="state-table">
+                <thead>
+                  <tr>
+                    <th>核心数据状态</th>
+                    <th>刷卡前</th>
+                    <th>执行后</th>
+                  </tr>
+                </thead>
+                <tbody id="simTableBody">
+                  <tr>
+                    <th scope="row">包裹状态（packages）</th>
+                    <td>在库（IN_STOCK）</td>
+                    <td data-change="true">已出库（PICKED）</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">有效取件码</th>
+                    <td class="mono">8-2-1876</td>
+                    <td data-change="true">已释放（NULL，可供新包裹复用）</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">取件流水（pickup_records）</th>
+                    <td>0 条</td>
+                    <td data-change="true">新增 1 条 · 收件 20260001 / 取件 20260001</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">数据库事务结果</th>
+                    <td>等待刷卡核验</td>
+                    <td data-change="true">原子提交（状态更新 + 流水 + 日志）</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="sim-explain" id="simExplain">
+                <strong>规则说明：</strong>扫码后不占用数据库行锁；刷卡瞬间在同一个数据库事务内复核包裹状态与版本，状态更新与写流水同成同败，彻底杜绝同一包裹两次有效出库。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 5: FEATURE DEMO (DESKTOP TABS + RACK SWITCHER + LIGHTBOX)
+           ================================================================ -->
+      <section class="slide" data-slide="5" data-title="系统功能演示（真机截图）" aria-label="第 5 页：系统功能演示">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">04</span>
+            <h2 class="slide-title">系统功能演示</h2>
+            <p class="slide-subtitle">全部采用隔离测试库真实 Qt 界面截图 · 点击任意图片可全屏高清放大</p>
+          </div>
+          <div class="slide-brand-mini">
+            <img src="assets/brand/cheetah.png" alt="" aria-hidden="true">
+            <span>9 大工作台实测画面</span>
+          </div>
+        </header>
+
+        <div class="demo-window">
+          <div class="demo-tablist" role="tablist" aria-label="功能模块分组">
+            <button type="button" class="demo-tab" role="tab" id="tab-inbound" aria-selected="true" data-panel="panel-inbound">
+              1. 入库与查件
+            </button>
+            <button type="button" class="demo-tab" role="tab" id="tab-racks" aria-selected="false" data-panel="panel-racks">
+              2. 三维货架与动态扩容
+            </button>
+            <button type="button" class="demo-tab" role="tab" id="tab-checkout" aria-selected="false" data-panel="panel-checkout">
+              3. 扫码出库与滞留追溯
+            </button>
+            <button type="button" class="demo-tab" role="tab" id="tab-admin" aria-selected="false" data-panel="panel-admin">
+              4. 效率统计与后台管理
+            </button>
+          </div>
+
+          <div class="demo-panels">
+            <!-- Tab 1: Inbound & Lookup -->
+            <div class="demo-panel" role="tabpanel" id="panel-inbound" aria-labelledby="tab-inbound">
+              <div class="demo-panel__inner">
+                <div class="shot-grid-3">
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/login-live.png" data-caption="正式版登录界面 · 区分管理员与普通工作人员角色">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/login-live.png" alt="正式版登录界面" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>正式版登录入口</strong>
+                      <span>蓝金品牌视觉 · 独立账号登录与角色权限校验</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/inbound-receipt.png" data-caption="包裹入库与同收件人智能货位推荐 · 自动生成取件码凭条与条码">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/inbound-receipt.png" alt="包裹入库回执与货位推荐" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>入库回执 &amp; 智能货位推荐</strong>
+                      <span>识别同收件人在库件并推荐同层，生成唯一取件码</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/query-picked.png" data-caption="快递查询 · 清晰区分在库货位与已出库历史状态，支持刷卡秒查">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/query-picked.png" alt="快递查询界面" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>快递查询（单号 / 刷卡）</strong>
+                      <span>在库件显示货位与码，已出库件显示出库时间并隐藏旧码</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: 3D Racks & Dynamic Expansion -->
+            <div class="demo-panel" role="tabpanel" id="panel-racks" aria-labelledby="tab-racks" hidden>
+              <div class="demo-panel__inner">
+                <div class="rack-stage">
+                  <div class="rack-controls" role="group" aria-label="切换货架扩容阶段">
+                    <button type="button" class="rack-step-btn" data-rack="r8" aria-pressed="true">
+                      <strong>初始布局：8 架 × 3 层</strong>
+                      <span>前排 1–4 号架、后排 5–8 号架，点击层板联动右侧包裹列表</span>
+                    </button>
+                    <button type="button" class="rack-step-btn" data-rack="r12" aria-pressed="false">
+                      <strong>扩容至 12 架（三排齐整）</strong>
+                      <span>每排 4 架自动向后排布，统一透视视角清晰无错位</span>
+                    </button>
+                    <button type="button" class="rack-step-btn" data-rack="r13" aria-pressed="false">
+                      <strong>扩至 13 架 · 局部加高到 7 层</strong>
+                      <span>单架独立追加层数，最高支持 99 架 × 99 层，不改既有取件码</span>
+                    </button>
+                    <button type="button" class="rack-step-btn" data-rack="rfront" aria-pressed="false">
+                      <strong>前排加高自动避让视角</strong>
+                      <span>1 号架加高至 5 层时自动拉开排距，后排货架号依旧清晰可点</span>
+                    </button>
+                  </div>
+
+                  <button type="button" class="rack-preview-btn" id="rackPreviewBtn" data-lightbox="assets/screenshots/02.png" data-caption="三维透视货架分布 · 初始 8 架 × 3 层布局">
+                    <img id="rackPreviewImg" src="assets/screenshots/02.png" alt="三维透视货架预览">
+                    <span class="shot-zoom-badge">点击全屏放大查看货架细节</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Checkout, Trace & Overdue -->
+            <div class="demo-panel" role="tabpanel" id="panel-checkout" aria-labelledby="tab-checkout" hidden>
+              <div class="demo-panel__inner">
+                <div class="shot-grid-3">
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/04-success.png" data-caption="扫码出库成功 · 自动识别本人/代取并即时更新今日出库计数">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/04-success.png" alt="扫码出库成功" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>扫码刷卡出库</strong>
+                      <span>两次采集完成核验，自动区分本人取件与他人代取</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/trace-workers.png" data-caption="取件流水追溯 · 完整保留原收件人、实际取件人、卡 UID、经办账号与办理耗时">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/trace-workers.png" alt="取件流水追溯" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>取件流水追溯</strong>
+                      <span>按单号或经办人检索，改名或换卡不篡改历史流水</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/05.png" data-caption="滞留件管理 · 按批次与入库时间筛选，支持自定义超期阈值与日期防错校验">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/05.png" alt="滞留件管理" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>滞留件筛选与提醒</strong>
+                      <span>默认 48 小时预警可调，月历自动拦截倒置日期</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Analytics & Admin -->
+            <div class="demo-panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" hidden>
+              <div class="demo-panel__inner">
+                <div class="sub-pills" role="group" aria-label="切换统计分析预览图">
+                  <span style="font-size:12.5px;color:var(--ink-muted);font-weight:600;">统计视图快速预览：</span>
+                  <button type="button" class="sub-pill" data-stat-img="assets/screenshots/06.png" data-stat-cap="数据统计业务概览 · 近 7 天趋势、本人/代取占比与平均办理耗时" aria-pressed="true">业务概览</button>
+                  <button type="button" class="sub-pill" data-stat-img="assets/screenshots/insight-heat.png" data-stat-cap="取件热力图 · 按星期与时段查看出库分布" aria-pressed="false">取件热力图</button>
+                  <button type="button" class="sub-pill" data-stat-img="assets/screenshots/insight-rate.png" data-stat-cap="72 小时累计取件率曲线" aria-pressed="false">累计取件率</button>
+                  <button type="button" class="sub-pill" data-stat-img="assets/screenshots/insight-flow.png" data-stat-cap="出入库双向高峰对比 · 辅助驿站合理分岗" aria-pressed="false">出入库高峰</button>
+                  <button type="button" class="sub-pill" data-stat-img="assets/screenshots/insight-racks.png" data-stat-cap="多件包裹跨架分布情况" aria-pressed="false">跨架分布</button>
+                </div>
+
+                <div class="shot-grid-3">
+                  <button type="button" class="shot-card" id="statShotCard" data-lightbox="assets/screenshots/06.png" data-caption="数据统计业务概览 · 近 7 天趋势、本人/代取占比与平均办理耗时">
+                    <div class="shot-card__img-wrap">
+                      <img id="statShotImg" src="assets/screenshots/06.png" alt="数据统计与分析" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>效率看板与多维统计</strong>
+                      <span>统计取件笔数、平均办理耗时与高峰分布</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/08.png" data-caption="教学卡绑定管理 · 读卡器自动读取 UID 绑定学号，支持挂失补卡并禁止旧卡复用">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/08.png" alt="教学卡绑定管理" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>教学卡绑定与挂失（管理员）</strong>
+                      <span>硬件读 UID 不手输，挂失旧卡永久记录不可复用</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-lightbox="assets/screenshots/09.png" data-caption="工作人员管理 · 一人一账号、权限隔离，停用或改密后旧会话自动退出">
+                    <div class="shot-card__img-wrap">
+                      <img src="assets/screenshots/09.png" alt="工作人员管理" loading="lazy">
+                      <span class="shot-zoom-badge">点击放大</span>
+                    </div>
+                    <div class="shot-card__cap">
+                      <strong>工作人员权限管理（管理员）</strong>
+                      <span>一人一账号可追溯，账号停用或改密 2 秒内失效旧会话</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 6: 4 CLEAR INNOVATIONS & VERIFICATION PROOF
+           ================================================================ -->
+      <section class="slide" data-slide="6" data-title="核心创新点与测试验证" aria-label="第 6 页：核心创新点与测试验证">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">05</span>
+            <h2 class="slide-title">核心创新点与工程验证</h2>
+            <p class="slide-subtitle">面向真实柜台场景打磨 · 文档、脚本与自动化实测严格一致</p>
+          </div>
+          <div class="slide-brand-mini">
+            <img src="assets/brand/cheetah.png" alt="" aria-hidden="true">
+            <span>工程亮点与实测背书</span>
+          </div>
+        </header>
+
+        <div class="innov-layout">
+          <div class="innov-grid">
+            <article class="innov-card">
+              <div>
+                <div class="innov-card__top">
+                  <div class="innov-icon"><img src="assets/icons/ScanBarcode.png" alt="" aria-hidden="true"></div>
+                  <h3>01 · 双硬件前台独立识别不串键</h3>
+                </div>
+                <p style="margin-top:10px;">
+                  同时接入 USB 扫码枪与键盘式读卡器（135K-UL）时，按物理设备分别接收数据，互不混淆、不污染普通键盘输入；后台无缝兼容任务书指定的 PC/SC（ACR122U-A9）接口。
+                </p>
+              </div>
+              <span class="innov-proof">扫码枪（28E9:03DA）与 135K-UL 均完成独立实测联调</span>
+            </article>
+
+            <article class="innov-card">
+              <div>
+                <div class="innov-card__top">
+                  <div class="innov-icon"><img src="assets/icons/Warehouse.png" alt="" aria-hidden="true"></div>
+                  <h3>02 · 三维透视货架与按需动态扩容</h3>
+                </div>
+                <p style="margin-top:10px;">
+                  突破固定货架限制，支持在运行中按需新增货架或单架加层（最高 99 架 × 99 层）；前排加高时自动调整视角间距不遮挡后排，点击任意层板即可直达该货位包裹。
+                </p>
+              </div>
+              <span class="innov-proof">原有包裹与取件码零影响 · 全景/缩放自如切换</span>
+            </article>
+
+            <article class="innov-card">
+              <div>
+                <div class="innov-card__top">
+                  <div class="innov-icon"><img src="assets/icons/PackageCheck.png" alt="" aria-hidden="true"></div>
+                  <h3>03 · 同收件人智能货位推荐</h3>
+                </div>
+                <p style="margin-top:10px;">
+                  入库扫码识别学号后，若该学生已有包裹在库，系统自动优先推荐放在其包裹最多且整体较空的同一层板；工作人员一键采纳或手选覆盖，显著降低多件跨架找件耗时。
+                </p>
+              </div>
+              <span class="innov-proof">不强行锁定位置 · 兼顾效率与现场货架实际空间</span>
+            </article>
+
+            <article class="innov-card">
+              <div>
+                <div class="innov-card__top">
+                  <div class="innov-icon"><img src="assets/icons/ShieldCheck.png" alt="" aria-hidden="true"></div>
+                  <h3>04 · 事务级防重与完整工程测试</h3>
+                </div>
+                <p style="margin-top:10px;">
+                  移库后旧取件码自动作废、双终端并发抢取仅一笔成功；配套独立自动化测试程序，对数据库回滚、并发竞争、货架命中与权限隔离执行全链路回归检查。
+                </p>
+              </div>
+              <span class="innov-proof">66 项自动化检查全部通过 · 设计文档与数据库脚本一致</span>
+            </article>
+          </div>
+
+          <div class="verify-bar">
+            <div>
+              <div class="verify-metric__val">66 / 66</div>
+              <div class="verify-metric__lbl">自动化功能与并发检查通过</div>
+            </div>
+            <div>
+              <div class="verify-metric__val">9 大模块</div>
+              <div class="verify-metric__lbl">覆盖任务书 6 类核心界面</div>
+            </div>
+            <div>
+              <div class="verify-metric__val">8 张规范表</div>
+              <div class="verify-metric__lbl">MySQL 8.0 InnoDB 强约束</div>
+            </div>
+            <div>
+              <div class="verify-metric__val">3 库隔离</div>
+              <div class="verify-metric__lbl">正式 / 演示 / 测试互不干扰</div>
+            </div>
+            <button type="button" class="rules-trigger" id="openRulesBtn">答辩规则边界说明</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 7: FUTURE IMPROVEMENT — LLM-DRIVEN READ-ONLY ANALYTICS AGENT
+           ================================================================ -->
+      <section class="slide" data-slide="7" data-title="后续完善方向 · LLM 运维分析 Agent" aria-label="第 7 页：后续完善方向">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">06</span>
+            <h2 class="slide-title">后续完善方向：LLM 驱动的智能运维分析 Agent</h2>
+            <p class="slide-subtitle">在「数据统计与分析」模块引入只读 AI 助手 · 降低图表解读门槛并辅助排班与货架决策</p>
+          </div>
+          <div class="slide-brand-mini">
+            <img src="assets/brand/cheetah.png" alt="" aria-hidden="true">
+            <span>MySQL 只读安全扩展</span>
+          </div>
+        </header>
+
+        <div class="agent-layout">
+          <div class="agent-pipeline" aria-label="Agent 架构处理链路">
+            <div class="pipe-node">
+              <span class="pipe-node__step">STEP 01 · 提问入口</span>
+              <div class="pipe-node__title">管理员自然语言提问</div>
+              <div class="pipe-node__desc">用日常口语询问高峰排班、滞留风险或跨周期对比，无需看懂复杂图表。</div>
+            </div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-node pipe-node--gold">
+              <span class="pipe-node__step">STEP 02 · 工具调用</span>
+              <div class="pipe-node__title">Agent 调度只读数据工具</div>
+              <div class="pipe-node__desc">按问题自动挑选对应统计工具，以 MySQL 只读权限获取原始指标数据。</div>
+            </div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-node">
+              <span class="pipe-node__step">STEP 03 · 提示词编排</span>
+              <div class="pipe-node__title">结构化文本 + 大模型 API</div>
+              <div class="pipe-node__desc">综合多工具结果组装结构化 Prompt，接入 DeepSeek / Qwen / GLM 等模型。</div>
+            </div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-node pipe-node--gold">
+              <span class="pipe-node__step">STEP 04 · 规范输出</span>
+              <div class="pipe-node__title">固定三段式运营建议</div>
+              <div class="pipe-node__desc">按「数据概况 → 主要发现及依据 → 优化建议」展示，直接指导排班与货架调整。</div>
+            </div>
+          </div>
+
+          <div class="agent-main">
+            <div class="agent-left">
+              <div>
+                <div class="readonly-badge">
+                  <img src="assets/icons/ShieldCheck.png" alt="" width="16" height="16" aria-hidden="true">
+                  <span>安全隔离：仅开放 MySQL 只读权限（SELECT），零写库风险</span>
+                </div>
+
+                <div style="font-size:13px;font-weight:700;color:var(--brand-blue);margin:12px 0 8px;">
+                  为 Agent 提供的 6 项只读工具（金色高亮表示本次调用）
+                </div>
+                <div class="tool-grid" id="agentToolGrid">
+                  <div class="tool-chip is-called" data-tool="heat"><span>取件时段热力图数据</span><span class="tool-chip__dot"></span></div>
+                  <div class="tool-chip" data-tool="rate"><span>累计取件率统计</span><span class="tool-chip__dot"></span></div>
+                  <div class="tool-chip is-called" data-tool="flow"><span>出入库高峰重叠数据</span><span class="tool-chip__dot"></span></div>
+                  <div class="tool-chip" data-tool="racks"><span>跨架分布数据</span><span class="tool-chip__dot"></span></div>
+                  <div class="tool-chip" data-tool="overdue"><span>在库与滞留统计</span><span class="tool-chip__dot"></span></div>
+                  <div class="tool-chip" data-tool="compare"><span>不同统计周期对比</span><span class="tool-chip__dot"></span></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--brand-blue);margin-bottom:7px;">
+                  点击模拟管理员提问，查看工具联动与输出格式：
+                </div>
+                <div class="agent-prompts" role="group" aria-label="选择模拟管理员提问">
+                  <button type="button" class="prompt-btn" data-agent-q="shift" aria-pressed="true">
+                    问 1：「这周哪些时段出入库最忙？柜台应该怎么排班？」
+                  </button>
+                  <button type="button" class="prompt-btn" data-agent-q="rack" aria-pressed="false">
+                    问 2：「现在滞留件和跨架情况严不严重？货架怎么调整？」
+                  </button>
+                  <button type="button" class="prompt-btn" data-agent-q="period" aria-pressed="false">
+                    问 3：「对比近 7 天和近 28 天，整体取件效率有提升吗？」
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="agent-right">
+              <div class="agent-report-head">
+                <strong id="agentReportTitle">Agent 结构化输出示例 · 排班分岗建议</strong>
+                <div class="llm-tags" aria-label="可接入大模型接口">
+                  <span class="llm-tag">DeepSeek API</span>
+                  <span class="llm-tag">Qwen</span>
+                  <span class="llm-tag">GLM</span>
+                </div>
+              </div>
+
+              <div class="agent-sections">
+                <div class="agent-sec">
+                  <div class="agent-sec__h">1. 数据概况</div>
+                  <p class="agent-sec__p" id="agentSec1">
+                    近 7 天共监测到 3 个日内出入库双向重叠高峰时段，集中在工作日 12:00–13:00 及周五 18:00–20:00。
+                  </p>
+                </div>
+                <div class="agent-sec">
+                  <div class="agent-sec__h">2. 主要发现及判断依据</div>
+                  <p class="agent-sec__p" id="agentSec2">
+                    依据「取件时段热力图」与「出入库高峰重叠数据」，周五晚间出库量达日均峰值 1.8 倍，且同时伴随晚批次快递集中入库，单人柜台容易出现排队积压。
+                  </p>
+                </div>
+                <div class="agent-sec agent-sec--action">
+                  <div class="agent-sec__h">3. 优化建议</div>
+                  <p class="agent-sec__p" id="agentSec3">
+                    建议在午间 12:00 与周五 17:30 后增配 1 名专职入库人员，将「扫码入库」与「刷卡出库」分岗并行；平峰时段恢复单人值守，兼顾服务速度与人力成本。
+                  </p>
+                </div>
+              </div>
+
+              <div class="agent-value-note">
+                <strong>落地价值：</strong>将专业统计图表转化为通俗可执行的管理清单，既解决部分管理员看不懂复杂图表的问题，又切实提升驿站排班与货架周转效率。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 8: CLOSING & Q&A
+           ================================================================ -->
+      <section class="slide slide--closing" data-slide="8" data-title="总结与致谢" aria-label="第 8 页：总结与致谢">
+        <div class="closing-canvas">
+          <div class="closing-center">
+            <img class="closing-logo" src="assets/brand/cheetah-logo.svg" alt="Cheetah Express 标志">
+            <h2 class="closing-title">感谢各位老师聆听</h2>
+            <p class="closing-sub">快递驿站取件数据采集系统（CheetahDesk）· 敬请各位老师批评指正</p>
+
+            <div class="closing-pillars">
+              <div class="pillar">
+                <strong>采集稳 · 隐私合规</strong>
+                <span>扫码枪与教学卡双硬件分流采集，仅用脱敏学号与示教卡，零敏感信息收集。</span>
+              </div>
+              <div class="pillar">
+                <strong>流程严 · 账实一致</strong>
+                <span>入库唯一码绑定货位，出库同事务防并发重取，三方身份永久可追溯。</span>
+              </div>
+              <div class="pillar">
+                <strong>界面清 · 工程完备</strong>
+                <span>三维货架动态扩容、多维效率看板、66/66 自动化测试与完整文档交付。</span>
+              </div>
+            </div>
+
+            <button type="button" class="nav-btn nav-btn--active" id="restartDeckBtn">返回封面页</button>
+          </div>
+
+          <div class="closing-footer">
+            <span>猎豹快递驿站 · CHEETAH EXPRESS</span>
+            <span data-config="closingTeam">《数据采集与存储》课程设计汇报小组</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Presentation Navigation Bar -->
+    <footer class="deck-bar" aria-label="演示控制栏">
+      <div class="deck-bar__left">
+        <span class="deck-bar__title">猎豹快递驿站 · CheetahDesk</span>
+      </div>
+
+      <div class="deck-bar__center">
+        <button type="button" class="nav-btn" id="prevBtn" title="上一页 (←)">上一页</button>
+        <span class="slide-counter" id="slideCounter">1 / 8</span>
+        <button type="button" class="nav-btn nav-btn--primary" id="nextBtn" title="下一页 (→)">下一页</button>
+      </div>
+
+      <div class="deck-bar__right">
+        <button type="button" class="nav-btn" id="overviewBtn" title="快速目录 (快捷键 G)">目录</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Hidden Presenter Notes Drawer (toggle with N) -->
+  <aside class="notes-drawer" id="notesDrawer" hidden aria-label="演讲提词">
+    <div class="notes-drawer__head">
+      <span id="notesTitle">演讲提词（仅排练可见，按 N 隐藏）</span>
+      <button type="button" class="dialog-close" id="closeNotesBtn">收起</button>
+    </div>
+    <p class="notes-drawer__body" id="notesBody"></p>
+  </aside>
+
+  <!-- Native Modal Dialog 1: Screenshot Lightbox -->
+  <dialog id="lightboxDialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <h2 id="lightboxTitle">界面高清预览</h2>
+        <button type="button" class="dialog-close" data-close-dialog>关闭 (Esc)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="界面放大预览">
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog 2: Slide Directory Overview -->
+  <dialog id="overviewDialog" closedby="any" aria-labelledby="overviewTitle">
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <h2 id="overviewTitle">页面快速跳转目录</h2>
+        <button type="button" class="dialog-close" data-close-dialog>关闭 (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog 3: Defense Boundary Rules -->
+  <dialog id="rulesDialog" closedby="any" aria-labelledby="rulesTitle">
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <h2 id="rulesTitle">答辩主动说明的两条业务规则边界</h2>
+        <button type="button" class="dialog-close" data-close-dialog>关闭 (Esc)</button>
+      </div>
+      <div class="rules-body">
+        <div class="rule-block">
+          <strong>1. 出库不要求工作人员手输取件码</strong>
+          出库时通过扫码枪扫描柜台包裹单号，系统核对在库状态、取件码格式及货位一致性，并在刷卡事务内复核扫码快照（可拦截中途移库失效快照），减少人工敲码失误；同时也如实说明未增加学生手报取件码的二次输入步骤。
+        </div>
+        <div class="rule-block">
+          <strong>2. 已绑定的有效教学卡允许代取</strong>
+          未绑定、已挂失、已撤销的卡片会被系统直接拒绝；有效绑定卡学号与原收件学号不同时，系统判定为「他人代取」，完整留存原收件人、实际刷卡人、本次卡 UID 与经办员工信息，便于后续追溯。
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
